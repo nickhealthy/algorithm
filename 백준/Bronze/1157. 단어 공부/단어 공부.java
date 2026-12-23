@@ -4,20 +4,21 @@ import java.io.*;
 class Main {
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        String line = br.readLine();
+        String word = br.readLine().toUpperCase();
         
-        int charArr[] = new int[26];
-        for (char ch: line.toLowerCase().toCharArray()) {
-            charArr[ch - 'a']++;
+        Map<Character, Integer> map = new HashMap();
+        for (char ch : word.toCharArray()) {
+            map.merge(ch, 1, Integer::sum);
         }
         
         char answer = '?';
         int maxVal = 0;
-        for (int i = 0; i < 26; i++) {
-            if (charArr[i] > maxVal) {
-                maxVal = charArr[i];
-                answer = (char) ('A' + i);
-            } else if (charArr[i] == maxVal) {
+        for (Map.Entry<Character, Integer> e : map.entrySet()) {
+            int currVal = e.getValue();
+            if (currVal > maxVal) {
+                maxVal = currVal;
+                answer = e.getKey();
+            } else if (currVal == maxVal) {
                 answer = '?';
             }
         }
