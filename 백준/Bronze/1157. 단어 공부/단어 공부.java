@@ -8,23 +8,20 @@ class Main {
         
         int charArr[] = new int[26];
         for (char ch: line.toLowerCase().toCharArray()) {
-            charArr[((int) ch) - 97]++;
-        }
-        
-        int maxVal = charArr[0];
-        for (int n: charArr) {
-            maxVal = Math.max(maxVal, n);
+            charArr[ch - 'a']++;
         }
         
         char answer = '?';
-        int count = 0;
+        int maxVal = 0;
         for (int i = 0; i < 26; i++) {
-            if (charArr[i] == maxVal) {
+            if (charArr[i] > maxVal) {
+                maxVal = charArr[i];
                 answer = (char) ('A' + i);
-                count++;
+            } else if (charArr[i] == maxVal) {
+                answer = '?';
             }
         }
         
-        System.out.println(count > 1 ? '?' : answer);
+        System.out.println(answer);
     }
 }
