@@ -8,6 +8,12 @@ class Main {
         
         Arrays.sort(digits);
         
-        System.out.println(new StringBuilder(new String(digits)).reverse());
+        StringBuilder sb = new StringBuilder();
+        for (int i = digits.length - 1; i >= 0; i--) {
+            sb.append(digits[i]);
+        }
+        
+        System.out.println(sb);
+        //System.out.println(new StringBuilder(new String(digits)).reverse());
     }
 }
