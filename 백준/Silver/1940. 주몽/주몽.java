@@ -1,36 +1,27 @@
-import java.util.*;
 import java.io.*;
+import java.util.*;
 
 class Main {
     public static void main(String[] args) throws IOException {
+        final int MAX = 100_000;
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         
         int N = Integer.parseInt(br.readLine());
         int M = Integer.parseInt(br.readLine());
         StringTokenizer st = new StringTokenizer(br.readLine());
-        
-        int[] materials = new int[N];
-        for (int i = 0; i < N; i++) {
-            materials[i] = Integer.parseInt(st.nextToken());
-        }
-        
-        Arrays.sort(materials);
-        
-        int left = 0;
-        int right = materials.length - 1;
+
+        boolean[] seen = new boolean[MAX + 1];
         int count = 0;
-        while (left < right) {
-            int sum = materials[left] + materials[right];
+        
+        for (int i = 0; i < N; i++) {
+            int x = Integer.parseInt(st.nextToken());
+            int pair = M - x;
             
-            if (sum == M) {
+            if (pair >= 1 && pair <= MAX && seen[pair]) { // 범위 검사 & M 값이 될 짝궁 확인
                 count++;
-                left++;
-                right--;
-            } else if (sum < M) {
-                left++;
-            } else {
-                right--;
             }
+            
+            seen[x] = true; // 자기 자신 기록
         }
         
         System.out.println(count);
