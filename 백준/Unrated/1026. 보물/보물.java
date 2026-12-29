@@ -6,27 +6,29 @@ class Main {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
         int N = Integer.parseInt(br.readLine());
-        StringTokenizer st = new StringTokenizer(br.readLine());
         
-        Integer[] aNums = new Integer[N];
-        for (int i = 0; i < N; i++) {
-            aNums[i] = Integer.parseInt(st.nextToken());
-        }
-        
-        st = new StringTokenizer(br.readLine());
-        int[] bNums = new int[N];
-        for (int i = 0; i < N; i++) {
-            bNums[i] = Integer.parseInt(st.nextToken());
-        }
+        int[] a = readArray(br, N);
+        int[] b = readArray(br, N);
 
-        Arrays.sort(aNums, Comparator.reverseOrder());
-        Arrays.sort(bNums);
+        Arrays.sort(a);
+        Arrays.sort(b);
         
         int answer = 0;
         for (int i = 0; i < N; i++) {
-            answer += aNums[i] * bNums[i];
+            answer += a[i] * b[N - 1 - i];
         }
 
         System.out.println(answer);
+    }
+    
+    private static int[] readArray(BufferedReader br, int n) throws IOException {
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = Integer.parseInt(st.nextToken());
+        }
+        
+        return arr;
     }
 }
